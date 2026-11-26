@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>PrintEase Prototype</title>
+<meta name="description" content="PrintEase: Your Printing Needs, Just a Click Away. Online ordering for a direct-service printing business in Baguio City and Benguet.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Logo symbol (recreated from the PrintEase mark so it scales and adapts to dark mode) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter">
+      <path d="M38 45V31M31 45v-6h7" />
+      <path d="M57 45V36h6v9M63 39h6v6" />
+      <rect x="41" y="23" width="17" height="22" fill="var(--logo-paper)" />
+      <rect x="26" y="45" width="48" height="24" rx="5" fill="#F26A1B" />
+      <rect x="31" y="58" width="38" height="6.5" rx="2.5" fill="var(--logo-paper)" />
+      <path d="M39.5 60.5h21l-1.2 17h-18.6z" fill="var(--logo-paper)" />
+    </g>
+    <g fill="currentColor"><circle cx="31.5" cy="50" r="1.6"/><circle cx="64" cy="50" r="1.6"/><rect x="66.5" y="48.4" width="4.5" height="3.2" rx="1.6"/></g>
+  </symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-large" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM7 16v5M17 16v5M7 8h6M7 11h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-business" viewBox="0 0 24 24"><path d="M2 6h14v10H2zM8 10h14v10H8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 14h4M11 17h7" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-custom" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3M12 15v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1-4.5 4.5-6.5 8-6.5s7 2 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12c2.5-4.5 6-7 10-7s7.5 2.5 10 7c-2.5 4.5-6 7-10 7s-7.5-2.5-10-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1C11 5 11.5 5 12 5c4 0 7.5 2.5 10 7-.8 1.5-1.8 2.8-2.9 3.8M6.6 6.6C4.6 7.9 3.1 9.7 2 12c2.5 4.5 6 7 10 7 1.8 0 3.4-.5 4.9-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-orders" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM9 4v16M15 4v16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4M4 20l5-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <a href="#home" class="brand" aria-label="PrintEase home">
+      <svg class="brand-mark"><use href="#logo"/></svg>
+      <span>Print<b>Ease</b></span>
+    </a>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#account" data-nav="account">My orders</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#admin" data-nav="admin" class="staff-only" hidden>Staff dashboard</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn bell" id="bellBtn" aria-label="Notifications" hidden><svg><use href="#i-bell"/></svg><span class="dot" id="bellDot" hidden></span></button>
+      <div class="acct-slot" id="acctSlot"></div>
+      <a href="#order" class="btn primary sm" data-order-new>Order now</a>
+    </div>
+  </div>
+  <div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</header>
+
+<div class="notif-panel" id="notifPanel" hidden></div>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" data-view="home">
+    <div class="hero band">
+      <div class="hero-in">
+        <div class="hero-copy">
+          <p class="kicker">Printing in Baguio City &amp; Benguet</p>
+          <h1>Your printing needs, just a click away.</h1>
+          <p class="lede">Order documents, business materials, large-format and customized prints online. Upload your file and see the exact price right away, or get design help with a clear quotation.</p>
+          <div class="hero-cta">
+            <a href="#order" class="btn primary lg" data-order-new>Start an order</a>
+            <a href="#account" class="btn ghost-light lg">Track my order</a>
+          </div>
+          <ul class="hero-points">
+            <li><svg><use href="#i-check"/></svg>Instant fixed price for your files</li>
+            <li><svg><use href="#i-check"/></svg>Design help, quoted first</li>
+            <li><svg><use href="#i-check"/></svg>Pickup or local delivery</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div id="hero3d" class="hero3d" role="img" aria-label="3D printer printing flyers, posters and certificates, with business cards, a sticker, a tarpaulin roll and a thesis book floating around it" hidden></div>
+          <svg viewBox="0 0 560 460" class="proof" id="heroFallback" aria-hidden="true">
+            <defs>
+              <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1"/></pattern>
+              <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E9EEF0"/></linearGradient>
+              <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#031820" flood-opacity=".45"/></filter>
+            </defs>
+            <rect x="10" y="20" width="540" height="420" rx="22" fill="#0A3C4D"/>
+            <rect x="10" y="20" width="540" height="420" rx="22" fill="url(#grid)"/>
+            <g transform="rotate(-5 230 230)" filter="url(#sh)">
+              <rect x="110" y="70" width="230" height="310" fill="url(#sheen)"/>
+              <rect x="128" y="88" width="194" height="150" fill="#F26A1B"/>
+              <circle cx="270" cy="138" r="38" fill="#FFD200"/>
+              <path d="M128 238l58-70 40 44 30-28 66 54z" fill="#0D4A5E"/>
+              <rect x="128" y="256" width="150" height="16" rx="3" fill="#1C2428"/>
+              <rect x="128" y="282" width="190" height="8" rx="3" fill="#B9C4C8"/>
+              <rect x="128" y="298" width="170" height="8" rx="3" fill="#B9C4C8"/>
+              <rect x="128" y="330" width="86" height="26" rx="13" fill="#E6007E"/>
+            </g>
+            <g stroke="#fff" stroke-width="1.5" opacity=".7"><path d="M88 64h20M98 54v20M352 50h20M362 40v20M96 402h20M106 392v20M372 386h20M382 376v20"/></g>
+            <g transform="translate(470 74)" stroke="#fff" fill="none" stroke-width="1.6" opacity=".85"><circle r="14"/><circle r="6"/><path d="M-22 0h44M0-22v44"/></g>
+            <g transform="rotate(8 440 300)" filter="url(#sh)">
+              <rect x="370" y="250" width="150" height="88" rx="6" fill="#1C2428"/>
+              <rect x="362" y="238" width="150" height="88" rx="6" fill="#fff"/>
+              <use href="#logo" x="374" y="250" width="40" height="40" style="color:#1C2428"/>
+              <rect x="420" y="262" width="74" height="9" rx="3" fill="#1C2428"/>
+              <rect x="420" y="278" width="56" height="6" rx="3" fill="#B9C4C8"/>
+              <rect x="374" y="304" width="96" height="6" rx="3" fill="#B9C4C8"/>
+            </g>
+            <g filter="url(#sh)"><circle cx="452" cy="170" r="44" fill="#fff"/><circle cx="452" cy="170" r="36" fill="#E6007E"/><path d="M436 170l11 11 20-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g transform="translate(40 404)">
+              <rect width="26" height="18" fill="#00A3E0"/><rect x="26" width="26" height="18" fill="#E6007E"/>
+              <rect x="52" width="26" height="18" fill="#FFD200"/><rect x="78" width="26" height="18" fill="#1C2428"/>
+              <rect x="104" width="26" height="18" fill="#F26A1B"/><rect x="130" width="26" height="18" fill="#fff"/>
+            </g>
+          </svg>
+          <div class="status-chip" aria-hidden="true">
+            <span class="sc-id">PE-1042 · Tarpaulin 6 × 3 ft</span>
+            <span class="sc-st"><i class="pulse"></i>Printing in progress</span>
+            <span class="bar"><i></i></span>
+          </div>
+          <p class="hero-hint" id="heroHint" hidden>Move your cursor over the printer to look around</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Four services, one place to order</h2>
+          <p>Everything is produced in our own facility. Graphic design help can be added to any order.</p>
+        </div>
+        <div class="cat-grid" id="homeCats"></div>
+      </div>
+    </div>
+
+    <div class="band alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>No design yet? Start from a template</h2>
+          <p>Pick a style, type your own text and choose your colors. Our designer polishes it and sends you a proof before anything is printed.</p>
+        </div>
+        <div class="tpl-show" id="tplShow"></div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Printing without the back-and-forth</h2>
+          <p>Ordering prints can take several trips and messages. PrintEase puts the whole job in one place.</p>
+        </div>
+        <div class="compare" id="compare"></div>
+      </div>
+    </div>
+
+    <div class="band alt">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>How ordering works</h2>
+          <p>Seven simple steps, all visible in My orders.</p>
+        </div>
+        <ol class="flow" id="flow"></ol>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="wrap">
+        <div class="sec-head"><h2>Who we print for</h2></div>
+        <div class="who-grid" id="whoGrid"></div>
+      </div>
+    </div>
+
+    <div class="band area-band">
+      <div class="wrap area-in">
+        <div class="map-box" id="mapBox"></div>
+        <div>
+          <h2>Serving Baguio City and Benguet</h2>
+          <p>Pick up at the PrintEase facility, or have it delivered within Baguio City and nearby Benguet municipalities. Delivery fees are added to your total before you confirm, from ₱80 within Baguio City.</p>
+          <ul class="chips" id="areaChips"></ul>
+          <a href="#order" class="btn primary" data-order-new>Start an order</a>
+          <p class="map-note">Illustrative map, not to scale.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <div class="wrap cta">
+        <div class="cta-art" id="ctaArt"></div>
+        <div>
+          <h2>Have a file ready? See your price instantly.</h2>
+          <p>Upload it, see the exact fixed price, and place your order in minutes. Need a design instead? We will send a quotation first.</p>
+          <div class="btn-row" style="justify-content:flex-start"><a href="#order" class="btn primary lg" data-order-new>Start an order</a><a href="#services" class="btn ghost lg">Browse services</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="view" data-view="services" hidden>
+    <div class="band page-head">
+      <div class="wrap">
+        <h1>Services</h1>
+        <p class="lede">Print from your own file at a fixed price shown right away. Need a design? Choose a template or custom design and we will send a quotation. Rates are sample prices for this prototype.</p>
+        <div class="tabs" role="tablist" id="svcTabs"></div>
+        <div class="search-row">
+          <input type="search" id="svcSearch" placeholder="Search services, e.g. tarpaulin, stickers" aria-label="Search services">
+        </div>
+      </div>
+    </div>
+    <div class="band tight">
+      <div class="wrap"><div class="prod-grid" id="prodGrid"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= ORDER WIZARD ================= -->
+  <section class="view" data-view="order" hidden>
+    <div class="band page-head">
+      <div class="wrap narrow">
+        <h1>New order</h1>
+        <p class="lede">Tell us what you need. Your own print-ready file gets a fixed price right away. Design work gets a quotation you approve before paying.</p>
+        <ol class="steps" id="steps"></ol>
+      </div>
+    </div>
+    <div class="band tight">
+      <div class="wrap narrow order-layout">
+        <form id="orderForm" novalidate class="card form-card"></form>
+        <aside class="summary card" id="orderSummary" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACCOUNT ================= -->
+  <section class="view" data-view="account" hidden>
+    <div class="band page-head"><div class="wrap" id="accountHead"></div></div>
+    <div class="band tight"><div class="wrap" id="accountBody"></div></div>
+  </section>
+
+  <!-- ================= PROFILE ================= -->
+  <section class="view" data-view="profile" hidden>
+    <div class="band page-head"><div class="wrap" id="profileHead"></div></div>
+    <div class="band tight"><div class="wrap" id="profileBody"></div></div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="view" data-view="about" hidden>
+    <div class="band page-head">
+      <div class="wrap about-head">
+        <div>
+          <h1>About PrintEase</h1>
+          <p class="lede">PrintEase is a direct-service printing business with its own production facility in Baguio City. The website is how you order and follow your job; our team reviews every file, prepares designs, prints, checks quality and fulfills each order in-house.</p>
+        </div>
+        <div id="storeArt"></div>
+      </div>
+    </div>
+    <div class="band tight">
+      <div class="wrap">
+        <div class="mv">
+          <div class="card"><span id="missionArt"></span><h2>Mission</h2><p>To make printing services more convenient and accessible by providing quality printing solutions through an easy-to-use online platform.</p></div>
+          <div class="card"><span id="visionArt"></span><h2>Vision</h2><p>To become a trusted printing service provider known for convenience, quality, affordability, and customized printing solutions.</p></div>
+        </div>
+        <div class="split about-split">
+          <div>
+            <h2>Our quality commitment</h2>
+            <ul class="who">
+              <li><b>Written specifications</b><span>Every order has its size, material, quantity, finishing and due date on record.</span></li>
+              <li><b>Proof before production</b><span>For design-assisted and customized jobs, we print only after you approve the proof and quotation.</span></li>
+              <li><b>Quality check on every job</b><span>Staff inspect the output against your approved specifications before it is released.</span></li>
+              <li><b>Clear prices and timelines</b><span>Fixed prices for your own files, quotations for design work, and an estimated completion date for every order. We only promise rush work when capacity allows.</span></li>
+            </ul>
+          </div>
+          <div>
+            <h2>What we do not print</h2>
+            <p>To keep quality consistent, PrintEase focuses on paper, large-format and customized print. We do not offer T-shirt, mug, tote bag or other merchandise printing.</p>
+            <h2>Privacy</h2>
+            <p>Uploaded files are used only to fulfill your order, are accessible only to authorized staff, and are deleted according to our retention policy. We never ask for card details on this site.</p>
+            <h2>Visit or contact us</h2>
+            <p class="contact">PrintEase Production Facility, Baguio City<br>Mon to Sat, 8:00 AM to 6:00 PM<br>hello@printease.ph · 0917 000 0000</p>
+            <p class="hint">Sample contact details for the prototype.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN ================= -->
+  <section class="view" data-view="admin" hidden>
+    <div class="band page-head admin-head">
+      <div class="wrap">
+        <h1 id="adminTitle">Staff dashboard</h1>
+        <div class="tabs" role="tablist" id="adminTabs"></div>
+      </div>
+    </div>
+    <div class="band tight"><div class="wrap" id="adminBody"></div></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap foot-in">
+    <div>
+      <a href="#home" class="brand light"><svg class="brand-mark"><use href="#logo"/></svg><span>Print<b>Ease</b></span></a>
+      <p>Your Printing Needs, Just a Click Away.</p>
+    </div>
+    <div>
+      <h4>Order</h4>
+      <a href="#services">Services</a><a href="#order" data-order-new>New order</a><a href="#account">My orders</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="#about">About us</a><a href="#admin">Staff login</a>
+    </div>
+    <div class="proto-box">
+      <h4>Prototype mode</h4>
+      <p>No backend. Data is simulated and kept in this browser only.</p>
+      <button class="btn ghost-light sm" id="resetDemo">Reset demo data</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="icon-btn modal-x" id="modalX" aria-label="Close"><svg><use href="#i-x"/></svg></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/illustrations.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/hero3d.js"></script>
+</body>
+</html>
